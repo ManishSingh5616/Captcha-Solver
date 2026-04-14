@@ -1,0 +1,333 @@
+:root {
+    --bg: #ffffff;
+    --bg2: #f5f5f2;
+    --bg3: #eeede8;
+    --text: #1a1a18;
+    --text2: #5a5a56;
+    --text3: #9a9a94;
+    --border: rgba(0, 0, 0, 0.12);
+    --border2: rgba(0, 0, 0, 0.22);
+    --info-bg: #e6f1fb;
+    --info-text: #0c447c;
+    --success-bg: #eaf3de;
+    --success-text: #27500a;
+    --danger-bg: #fcebeb;
+    --danger-text: #791f1f;
+    --warn-bg: #faeeda;
+    --warn-text: #633806;
+    --purple-bg: #eeedfe;
+    --purple-text: #3c3489;
+    --radius: 8px;
+    --radius-lg: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1e1e1c;
+        --bg2: #2a2a27;
+        --bg3: #333330;
+        --text: #e8e8e2;
+        --text2: #a0a09a;
+        --text3: #666660;
+        --border: rgba(255, 255, 255, 0.10);
+        --border2: rgba(255, 255, 255, 0.18);
+        --info-bg: #0c2a44;
+        --info-text: #85b7eb;
+        --success-bg: #0f2a10;
+        --success-text: #97c459;
+        --danger-bg: #2a0f0f;
+        --danger-text: #f09595;
+        --warn-bg: #2a1a05;
+        --warn-text: #fac775;
+        --purple-bg: #1e1a44;
+        --purple-text: #afa9ec;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.panel {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 14px;
+}
+
+.panel-title {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.panel-sub {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+}
+
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.metric {
+    background: var(--bg2);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+}
+
+.metric-label {
+    font-size: 11px;
+    color: var(--text2);
+    margin-bottom: 3px;
+}
+
+.metric-val {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+button {
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border2);
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    transition: background 0.15s, opacity 0.15s;
+}
+
+button:hover {
+    background: var(--bg2);
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+.btn-info {
+    background: var(--info-bg);
+    color: var(--info-text);
+    border-color: transparent;
+}
+
+.btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: transparent;
+}
+
+.btn-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: transparent;
+}
+
+.btn-warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border-color: transparent;
+}
+
+.btn-info:hover,
+.btn-danger:hover,
+.btn-success:hover,
+.btn-warn:hover {
+    opacity: 0.85;
+    background: inherit;
+}
+
+.bar-track {
+    height: 10px;
+    background: var(--bg2);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 3px 0;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.45s;
+}
+
+.log {
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    max-height: 130px;
+    overflow-y: auto;
+    line-height: 1.9;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    background: var(--bg2);
+    color: var(--text2);
+}
+
+.captcha-wrap {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid var(--border2);
+    border-radius: 8px;
+    padding: 4px;
+    display: inline-block;
+}
+
+.scan-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(226, 75, 74, 0.65);
+    pointer-events: none;
+    display: none;
+    top: 0;
+}
+
+.char-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 38px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 2px;
+    font-family: monospace;
+    transition: background 0.3s;
+}
+
+.c-ok {
+    background: #eaf3de;
+    color: #27500a;
+    border: 1px solid #97c459;
+}
+
+.c-no {
+    background: #fcebeb;
+    color: #791f1f;
+    border: 1px solid #f09595;
+}
+
+.c-part {
+    background: #faeeda;
+    color: #633806;
+    border: 1px solid #ef9f27;
+}
+
+.pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 2px;
+}
+
+.chart-wrap {
+    position: relative;
+    height: 120px;
+    width: 100%;
+}
+
+canvas.chart {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.gene-row {
+    margin-bottom: 6px;
+}
+
+.gene-name {
+    font-size: 10px;
+    color: var(--text2);
+    margin-bottom: 2px;
+}
+
+.gene-bar {
+    height: 7px;
+    border-radius: 3px;
+    transition: width 0.45s;
+}
+
+.gene-pct {
+    font-size: 10px;
+    color: var(--text3);
+    margin-top: 1px;
+}
+
+.verdict {
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 22px;
+    margin-bottom: 6px;
+}
+
+.header-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+footer {
+    text-align: center;
+    color: var(--text3);
+    font-size: 12px;
+    padding: 16px 0 8px;
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive CAPTCHA Break/Defense System — GA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="panel">
+            <div class="panel-title">Adaptive CAPTCHA Break/Defense System</div>
+            <div class="panel-sub">Genetic Algorithm — Dual Evolution Simulation &nbsp;|&nbsp; NIC Project</div>
+            <div class="row">
+                <button class="btn-info" onclick="newCaptcha()">&#x1F3B2; New CAPTCHA</button>
+                <button class="btn-danger" onclick="runBotAttack()">&#x1F916; Bot Attack</button>
+                <button class="btn-success" onclick="evolveGA()">&#x26A1; Evolve GA</button>
+                <button class="btn-warn" onclick="toggleAuto()" id="auto-btn">&#x27F3; Auto Run</button>
+                <button onclick="resetAll()">&#x21BA; Reset</button>
+                <span id="gen-pill" class="header-badge" style="background:var(--bg2);color:var(--text2)">Gen 0</span>
+            </div>
+            <div class="grid4">
+                <div class="metric">
+                    <div class="metric-label">Generation</div>
+                    <div class="metric-val" id="m-gen">0</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Bot break rate</div>
+                    <div class="metric-val" id="m-rate" style="color:#E24B4A">0%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">CAPTCHA strength</div>
+                    <div class="metric-val" id="m-cap" style="color:#1D9E75">100%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Attempts (success/total)</div>
+                    <div class="metric-val" id="m-att">0/0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAPTCHA + BOT RESULT -->
+        <div class="grid2">
+            <div class="panel">
+                <h3>&#x1F6E1;&#xFE0F; Current CAPTCHA</h3>
+                <div class="captcha-wrap" id="captcha-wrap">
+                    <canvas id="cap-canvas" width="260" height="90"></canvas>
+                    <div class="scan-overlay" id="scan-line"></div>
+                </div>
+                <div style="margin-top:10px;font-size:13px;color:var(--text2)">
+                    Actual text: <span id="actual-txt"
+                        style="font-family:monospace;font-weight:700;letter-spacing:3px;color:var(--text)">—</span>
+                </div>
+                <div style="margin-top:8px;font-size:12px;color:var(--text2)">Defense strength: <b id="def-pct">10%</b>
+                </div>
+                <div class="bar-track" style="margin-top:4px">
+                    <div class="bar-fill" id="def-bar" style="background:#1D9E75;width:10%"></div>
+                </div>
+                <div style="margin-top:8px;font-size:12px;color:var(--text2)">Active defenses:</div>
+                <div id="def-pills" style="margin-top:4px"></div>
+                <div style="margin-top:6px;font-size:11px;color:var(--text3)">Difficulty: <span id="difficulty">—</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>&#x1F916; Bot attack result</h3>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:4px">Bot reads (char by char):</div>
+                <div id="char-display" style="min-height:44px;display:flex;align-items:center;flex-wrap:wrap">
+                    <span style="font-size:13px;color:var(--text3)">Waiting for attack...</span>
+                </div>
+                <div style="margin-top:10px;font-size:12px;color:var(--text2);margin-bottom:2px">
+                    Accuracy: <span id="acc-txt">0%</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" id="acc-bar" style="background:#E24B4A;width:0%"></div>
+                </div>
+                <div class="verdict" id="verdict" style="margin-top:10px">—</div>
+                <div style="font-size:12px;color:var(--text2)">Pipeline stages active:</div>
+                <div id="stage-pills" style="margin-top:4px"></div>
+                <div style="margin-top:8px;font-size:12px;color:var(--text2)">Bot genome strength: <b
+                        id="bot-strength">5%</b></div>
+                <div style="font-size:12px;color:var(--text2)">Strategy: <b id="bot-strategy">—</b></div>
+            </div>
+        </div>
+
+        <!-- BOT GENOME BARS -->
+        <div class="panel">
+            <h3>&#x1F9EC; Bot genome — attack traits (evolve each generation)</h3>
+            <div class="grid3" id="genome-bars"></div>
+        </div>
+
+        <!-- CAPTCHA GENOME BARS -->
+        <div class="panel">
+            <h3>&#x1F6E1;&#xFE0F; CAPTCHA genome — defense layers</h3>
+            <div class="grid3" id="cap-genome-bars"></div>
+        </div>
+
+        <!-- ARMS RACE CHART -->
+        <div class="panel">
+            <h3>Arms race chart — bot fitness vs CAPTCHA strength over generations</h3>
+            <div class="chart-wrap"><canvas class="chart" id="evo-chart"></canvas></div>
+            <div style="display:flex;gap:18px;margin-top:8px;font-size:12px;color:var(--text2)">
+                <span><span
+                        style="display:inline-block;width:14px;height:3px;background:#E24B4A;border-radius:2px;vertical-align:middle;margin-right:4px"></span>Bot
+                    break rate</span>
+                <span><span
+                        style="display:inline-block;width:14px;height:3px;background:#1D9E75;border-radius:2px;vertical-align:middle;margin-right:4px"></span>CAPTCHA
+                    strength</span>
+                <span><span
+                        style="display:inline-block;width:14px;height:3px;background:#534AB7;border-radius:2px;vertical-align:middle;margin-right:4px"></span>70%
+                    = bot wins threshold</span>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div class="panel">
+            <h3>How the GA works</h3>
+            <div class="grid2" style="font-size:13px;color:var(--text2);gap:20px">
+                <div>
+                    <b style="color:var(--text)">Bot evolution (attacker)</b><br>
+                    Each bot has 9 genes: contrast boost, edge detect, segmentation, noise filter, pattern match,
+                    rotation fix, color norm, frequency analysis, adaptive threshold.
+                    Each gene directly counters a CAPTCHA defense using sigmoid probability:
+                    <code
+                        style="background:var(--bg2);padding:2px 6px;border-radius:4px;font-size:11px">prob = 1/(1+e^(-raw*3.5))</code>.
+                    Mutation rate rises when bot is weak (more exploration). Crossover blends two parents.
+                </div>
+                <div>
+                    <b style="color:var(--text)">CAPTCHA evolution (defender)</b><br>
+                    Each CAPTCHA has 8 defense genes: text warp, noise dots, line overlay, color shift, char rotate,
+                    blob fill, shadow, grid lines.
+                    Defenses adapt harder when bot is winning. The visual CAPTCHA image gets harder each generation —
+                    you can see more noise, more distortion on the canvas.
+                    <br><br>
+                    <b style="color:var(--text)">Result: real arms race</b> — neither side wins permanently. Run Auto to
+                    see 30 generations.
+                </div>
+            </div>
+        </div>
+
+        <!-- EVENT LOG -->
+        <div class="panel">
+            <h3>Event log</h3>
+            <div class="log" id="log-box">Ready. Click "New CAPTCHA" then "Bot Attack" then "Evolve GA" — or press Auto
+                Run for the full simulation.<br></div>
+        </div>
+
+        <footer>Adaptive CAPTCHA Break/Defense System &nbsp;|&nbsp; Genetic Algorithm &nbsp;|&nbsp; NIC Project</footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
